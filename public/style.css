@@ -60,6 +60,11 @@ footer {
   text-transform: uppercase;
 }
 
+.badge img {
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
 .hero {
   padding-top: 48px;
   padding-bottom: 36px;
