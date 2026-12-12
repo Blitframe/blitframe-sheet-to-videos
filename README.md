@@ -97,4 +97,4 @@ npm run check   # type-check
 
 ## License
 
-[MIT](LICENSE). The template and photos are Code Artworks' own, and you may use them with the code.
+[MIT](LICENSE). The template and photos are Blitframe's own, and you may use them with the code.
