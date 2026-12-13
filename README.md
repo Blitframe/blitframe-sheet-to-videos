@@ -1,16 +1,16 @@
 # Sheet to videos with Blitframe
 
-Turn a product feed into one video ad per product. Each row of the sheet puts a product's photo, name, price, old price and feature into a 9-second sale spot for Juno Optics, a made-up eyewear brand, and [Blitframe](https://codeartworks.com/docs/blitframe) renders the whole sheet as one batch.
+Turn a product feed into one video ad per product. Each row of the sheet puts a product's photo, name, price, old price and feature into a 9-second sale spot for Juno Optics, a made-up eyewear brand, and [Blitframe](https://blitframe.com/docs) renders the whole sheet as one batch.
 
 It comes two ways: a web app where you edit the sheet and watch every video play as it renders, and a command-line script that reads [`products.csv`](products.csv) and saves the MP4s.
 
 ## What it shows
 
-- Pushing a template folder (`data.json`, its images and [text fitting](https://codeartworks.com/docs/blitframe/text-fitting) rules) to a project, and reusing it on every run.
-- Finding layers by name with [`GET /v1/versions/{id}/layers`](https://codeartworks.com/docs/blitframe/layers#editable-layers).
-- [Uploading](https://codeartworks.com/docs/blitframe/uploads) a photo per row.
-- One [batch render](https://codeartworks.com/docs/blitframe/renders#many-videos-from-a-data-sheet) for the whole sheet, with text and image [replacements](https://codeartworks.com/docs/blitframe/layers#replacements) per row and an `Idempotency-Key`.
-- Following every render with one status call, playing each video over [live HLS](https://codeartworks.com/docs/blitframe/renders#live-hls) while it renders, and packing them into one [ZIP](https://codeartworks.com/docs/blitframe/renders#download-many-videos-as-one-zip).
+- Pushing a template folder (`data.json`, its images and [text fitting](https://blitframe.com/docs/text-fitting) rules) to a project, and reusing it on every run.
+- Finding layers by name with [`GET /v1/versions/{id}/layers`](https://blitframe.com/docs/layers#editable-layers).
+- [Uploading](https://blitframe.com/docs/uploads) a photo per row.
+- One [batch render](https://blitframe.com/docs/renders#many-videos-from-a-data-sheet) for the whole sheet, with text and image [replacements](https://blitframe.com/docs/layers#replacements) per row and an `Idempotency-Key`.
+- Following every render with one status call, playing each video over [live HLS](https://blitframe.com/docs/renders#live-hls) while it renders, and packing them into one [ZIP](https://blitframe.com/docs/renders#download-many-videos-as-one-zip).
 
 ## Run it
 
@@ -53,7 +53,7 @@ One batch, step by step:
 
 1. **Template.** `pushTemplate` finds the project named *CSV to videos: Juno Optics spot*, or creates it, and sends the [`template/`](template) folder as an edit. Sending the same files again makes no new version, so later runs reuse it.
 2. **Layers.** The template's layers have plain names, such as `Price` and `Product photo`. The example looks up the ids replacements need, such as `/assets/4/layers/1`, by those names.
-3. **Photos.** Each row's photo is its own [upload](https://codeartworks.com/docs/blitframe/uploads), used by that row's render and fitted into the photo's space (`fit: "contain"`).
+3. **Photos.** Each row's photo is its own [upload](https://blitframe.com/docs/uploads), used by that row's render and fitted into the photo's space (`fit: "contain"`).
 4. **Batch.** One `POST /v1/projects/{id}/renders/batch` queues every row. The batch is all or nothing: a refused row names itself, such as `renders[3]: …`, and nothing is charged. The app asks for `hls`, the script for `mp4`.
 5. **Results.** `POST /v1/renders/statuses` follows up to 1,000 renders in one call. Once a render's stream has started, its `hlsUrl` plays what is rendered so far.
 
@@ -68,12 +68,12 @@ One batch, step by step:
 | `images/product.png` | The default product photo. |
 | `images/hero-*.png` | The two frames in the opening scene. |
 
-The fonts, Bayon and Fira Mono, come from Blitframe's [font library](https://codeartworks.com/docs/blitframe/fonts), so the folder carries no font files.
+The fonts, Bayon and Fira Mono, come from Blitframe's [font library](https://blitframe.com/docs/fonts), so the folder carries no font files.
 
 ## Use your own sheet
 
 - **Columns.** `video` names the file and must be unique. `photo` is a path to a PNG, JPEG or WebP file in `photos/`, or empty to keep the template's photo. The other columns are listed in `TEXT_COLUMNS` in [`src/rows.ts`](src/rows.ts), each with the layer it changes and its longest text. An empty cell keeps the template's text.
-- **Your own template.** Name the layers you want to change in After Effects or in `data.json`, put the project in `template/`, and update `TEXT_COLUMNS` and `PHOTO_LAYER`. On a paid plan it can be 1920×1080 or larger. The [data.json reference](https://codeartworks.com/docs/blitframe/data-json-format) says what Blitframe renders.
+- **Your own template.** Name the layers you want to change in After Effects or in `data.json`, put the project in `template/`, and update `TEXT_COLUMNS` and `PHOTO_LAYER`. On a paid plan it can be 1920×1080 or larger. The [data.json reference](https://blitframe.com/docs/data-json-format) says what Blitframe renders.
 - **Many rows.** The example takes up to 100 rows; a batch takes up to 1,000 renders. For larger sheets, split them into batches.
 
 ## Check it
@@ -93,7 +93,7 @@ npm run check   # type-check
 | `renders[n]: …` | Row *n* (counting from 0) was refused, and nothing was queued. The message says why. |
 | `The template has no layer named "…"` | A column points at a layer the template doesn't have. The message lists the layers it has. |
 
-[Errors](https://codeartworks.com/docs/blitframe/errors) lists every error code.
+[Errors](https://blitframe.com/docs/errors) lists every error code.
 
 ## License
 
