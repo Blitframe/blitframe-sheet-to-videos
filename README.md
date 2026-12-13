@@ -28,7 +28,7 @@ You need [Node.js](https://nodejs.org) 22.18 or later and a Blitframe API key. T
    npm start
    ```
 
-   The first time, the page asks for your API key, which you create in **Console → API keys** at [app.codeartworks.com/blitframe/api-keys](https://app.codeartworks.com/blitframe/api-keys). The app's server checks it with Blitframe and saves it to `.env`, so the next start connects by itself. **Key …** in the header changes it.
+   The first time, the page asks for your API key, which you create in **Console → API keys** at [app.blitframe.com/blitframe/api-keys](https://app.blitframe.com/blitframe/api-keys). The app's server checks it with Blitframe and saves it to `.env`, so the next start connects by itself. **Key …** in the header changes it.
 
    Edit any cell, click a photo to change it, add or remove rows or import a CSV, then press **Render**. Each tile plays its video as soon as its first seconds exist. When they are all done, **Download all as ZIP**.
 

@@ -8,7 +8,7 @@ import { PHOTO_COLUMN, readRows, toRenderItem } from "./rows.ts";
 
 const apiKey = process.env.BLITFRAME_API_KEY;
 if (!apiKey) {
-  console.error("Set BLITFRAME_API_KEY in .env (copy .env.example). Create a key in the console: https://app.codeartworks.com/blitframe/api-keys");
+  console.error("Set BLITFRAME_API_KEY in .env (copy .env.example). Create a key in the console: https://app.blitframe.com/blitframe/api-keys");
   process.exit(1);
 }
 

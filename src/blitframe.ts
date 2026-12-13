@@ -9,7 +9,7 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream } from "node:stream/web";
 
-export const DEFAULT_API = "https://blitframe.codeartworks.com/v1";
+export const DEFAULT_API = "https://api.blitframe.com/v1";
 const MAX_INLINE_BYTES = 1024 * 1024;
 
 export type Replacement =
