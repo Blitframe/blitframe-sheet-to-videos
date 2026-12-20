@@ -1,5 +1,7 @@
 # Sheet to videos with Blitframe
 
+[Blitframe](https://blitframe.com) is a cloud API and rendering engine that turns After Effects motion graphics into MP4, HLS, image frames and HTML5 ads. This is one of its open-source example apps.
+
 Turn a product feed into one video ad per product. Each row of the sheet puts a product's photo, name, price, old price and feature into a 9-second sale spot for Juno Optics, a made-up eyewear brand, and [Blitframe](https://blitframe.com/docs) renders the whole sheet as one batch.
 
 It comes two ways: a web app where you edit the sheet and watch every video play as it renders, and a command-line script that reads [`products.csv`](products.csv) and saves the MP4s.
